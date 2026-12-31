@@ -16,6 +16,8 @@ export interface OrderInterpreter {
 export interface DraftRepository {
   save(draft: InvoiceDraft): Promise<void>;
   findById(id: string): Promise<InvoiceDraft | null>;
+  markConfirmed(draftId: string, invoiceId: string): Promise<void>;
+  findConfirmedInvoiceId(draftId: string): Promise<string | null>;
 }
 
 export interface InvoiceRepository {
