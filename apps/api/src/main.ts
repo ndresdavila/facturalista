@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ConfirmDraft } from "./application/confirm-draft.js";
@@ -51,9 +52,9 @@ const app = createServer({
   drafts,
   invoices,
   fiscal,
-  webDist,
+  ...(fs.existsSync(path.join(webDist, "index.html")) ? { webDist } : {}),
 });
 
-app.listen(port, () => {
+app.listen(port, "0.0.0.0", () => {
   console.log(`FacturaLista API listening on http://localhost:${port}`);
 });

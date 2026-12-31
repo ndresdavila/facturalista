@@ -4,9 +4,13 @@
   "private": true,
   "description": "Preparar y enviar facturas a partir de un pedido escrito como en WhatsApp.",
   "scripts": {
-    "dev": "npm run dev --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace=@facturalista/api & npm run dev --workspace=@facturalista/web",
+    "dev:api": "npm run dev --workspace=@facturalista/api",
+    "dev:web": "npm run dev --workspace=@facturalista/web",
+    "test": "npm run test --workspace=@facturalista/domain && npm run test --workspace=@facturalista/api",
+    "build": "npm run build --workspace=@facturalista/web",
+    "start": "npm run start --workspace=@facturalista/api",
+    "start:prod": "npm run build && npm start",
     "lint": "npm run lint --workspaces --if-present"
   },
   "workspaces": [
