@@ -39,7 +39,7 @@ export class RuleBasedOrderInterpreter implements OrderInterpreter {
     const customerName = extractCustomer(text);
     const taxMode = extractTaxMode(text);
     const discountPercent = extractDiscount(text);
-    const lines = extractLines(text);
+    const lines = extractLines(text, customerName);
 
     if (isAmbiguousOrder(text) || lines.length === 0) {
       issues.push({
@@ -93,8 +93,9 @@ function extractDiscount(text: string): number {
   return parseDominicanAmount(match[1]) ?? 0;
 }
 
-function extractLines(text: string): DraftLineInput[] {
-  const hours = [...text.matchAll(HOURS_PATTERN)];
+function extractLines(text: string, customerName: string): DraftLineInput[] {
+  const searchable = customerName ? text.slice(text.indexOf(customerName) + customerName.length) : text;
+  const hours = [...searchable.matchAll(HOURS_PATTERN)];
   if (hours.length > 0) {
     return hours.flatMap((match) => {
       const quantity = parseDominicanAmount(match[1] ?? "");
@@ -113,7 +114,7 @@ function extractLines(text: string): DraftLineInput[] {
     });
   }
 
-  const items = [...text.matchAll(ITEM_PATTERN)].flatMap((match) => {
+  const items = [...searchable.matchAll(ITEM_PATTERN)].flatMap((match) => {
     const quantity = parseDominicanAmount(match[1] ?? "");
     const unitPricePesos = parseDominicanAmount(match[3] ?? "");
     const description = (match[2] ?? "").replace(/\s+y\s+\d+$/i, "").trim();
@@ -134,7 +135,7 @@ function extractLines(text: string): DraftLineInput[] {
     return items;
   }
 
-  const lumpSum = text.match(LUMP_SUM_PATTERN);
+  const lumpSum = searchable.match(LUMP_SUM_PATTERN) ?? text.match(LUMP_SUM_PATTERN);
   const amount = lumpSum?.[1] ? parseDominicanAmount(lumpSum[1]) : null;
   if (amount !== null) {
     const included = extractTaxMode(text) === "itbis_included";

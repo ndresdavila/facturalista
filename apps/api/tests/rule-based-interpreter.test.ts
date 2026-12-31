@@ -72,6 +72,25 @@ describe("RuleBasedOrderInterpreter", () => {
     });
   });
 
+  it("does not treat a customer name that starts with a number as a quantity", async () => {
+    const result = await interpreter.interpret(
+      "Factúrale a 2 Hermanos 3 sillas a RD$500 cada una, más ITBIS.",
+    );
+
+    expect(result.customerName).toBe("2 Hermanos");
+    expect(result.lines).toEqual([
+      { description: "sillas", quantity: 3, unitPricePesos: 500, kind: "good" },
+    ]);
+  });
+
+  it("reads unit prices written with dots as thousands", async () => {
+    const result = await interpreter.interpret(
+      "Factúrale a Muebles Sol 2 sillas a RD$1.500 cada una y 1 mesa a RD$4.000, más ITBIS.",
+    );
+
+    expect(result.lines.map((line) => line.unitPricePesos)).toEqual([1500, 4000]);
+  });
+
   it("extracts optional case 7 with a discount", async () => {
     const result = await interpreter.interpret(
       "Cóbrale a Librería Nube 4 cajas de papel a RD$1,250 cada una, con 10 % de descuento, más ITBIS.",
