@@ -126,7 +126,7 @@ El proyecto está listo para Render con `render.yaml`:
 2. Crea un Web Service desde `https://github.com/ndresdavila/facturalista`.
 3. Usa `npm install && npm run build` para construir y `npm start` para iniciar.
 
-No publiqué el enlace todavía porque en esta máquina no hay una sesión de Render, Railway ni Vercel. Además, SQLite en un plan gratis se borra cuando el servicio se reinicia. Para una demo alcanza; para guardar facturas de verdad haría falta un disco persistente o PostgreSQL.
+No publiqué el enlace porque Vercel pidió iniciar sesión y en esta máquina no hay una cuenta de Render ni de Railway. Además, SQLite en un plan gratis se borra cuando el servicio se reinicia. Para una demo alcanza; para guardar facturas de verdad haría falta un disco persistente o PostgreSQL.
 
 ## Entrega
 
